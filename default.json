@@ -1,5 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Citizens Advice organisation-wide Renovate defaults",
-  "timezone": "Europe/London"
+  "timezone": "Europe/London",
+  "extends": ["helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Bundle low-risk dev tooling updates into one PR; majors keep their own PRs",
+      "groupName": "dev tools",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"]
+    }
+  ]
 }
