@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Automerge the dev tools group once checks pass",
+  "extends": ["github>citizensadvice/renovate-config//presets/automerge-window"],
   "platformAutomerge": false,
   "packageRules": [
     {

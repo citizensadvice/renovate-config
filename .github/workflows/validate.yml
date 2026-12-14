@@ -22,4 +22,5 @@ jobs:
       # (re2, which the validator needs to check regexes as Renovate does) may run install scripts, and
       # the strict flag fails the build if any other package gains one, instead of silently skipping it.
       - run: npm ci --strict-allow-scripts --engine-strict
+      - run: node automerge-schedule/generate.mjs --check
       - run: npm test
