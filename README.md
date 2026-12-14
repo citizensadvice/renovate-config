@@ -70,7 +70,7 @@ Renovate schedules can't express exclusions, so the automerge window is generate
 node automerge-schedule/generate.mjs
 ```
 
-Commit the updated `presets/automerge-window.json` with the data change. CI fails if it is out of date. Windows are generated only for the years listed in `years`, so add the next year (and its bank holidays) before the year runs out. CI fails once the current year isn't covered, because automerge would otherwise have no valid windows.
+Commit the updated `presets/automerge-window.json` with the data change. Dates in the past can be deleted from the list. CI fails if it is out of date. Windows are generated only for the years listed in `years`, so add the next year (and its bank holidays) before the year runs out. CI fails once the current year isn't covered, because automerge would otherwise have no valid windows.
 
 ## Contributing
 
