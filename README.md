@@ -38,7 +38,7 @@ This repository's [`.github/renovate.json`](.github/renovate.json) does this. Th
 
 ## What the rules do
 
-These rules live in [`default.json`](default.json).
+These rules live in [`default.json`](default.json). Optional presets live in [`presets/`](presets).
 
 | Rule | Effect |
 | --- | --- |
@@ -51,7 +51,15 @@ These rules live in [`default.json`](default.json).
 | `dev tools` group | Minor, patch, pin and digest updates to GitHub Actions and npm `devDependencies` are bundled into a single `dev tools` PR. |
 | Major and 0.x updates | Major updates are not grouped, so each one gets its own PR. The same goes for minor updates to semver `0.x` versions, where a minor release can contain breaking changes. Patch and digest updates to `0.x` versions are still grouped. |
 
-Automerge is not enabled by this preset.
+## Optional presets
+
+Automerge is off by default. Repositories opt in per group by adding the matching preset to `extends`:
+
+| Preset | Effect |
+| --- | --- |
+| `github>citizensadvice/renovate-config//presets/automerge-dev-tools` | Automerges the `dev tools` group once checks pass. Uses Renovate's own automerge (`platformAutomerge` is off) so that it works with a branch-protection bypass for the Renovate app. Major updates are never automerged. |
+
+Before opting in, make sure the repository has meaningful required status checks, because automerge relies on them. If the repository requires approving reviews, either leave automerge off, or add the Renovate app to the bypass list for the pull request requirement (in a ruleset, or in classic branch protection under "allow specified actors to bypass required pull requests").
 
 ## Contributing
 

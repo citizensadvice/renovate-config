@@ -1,6 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>citizensadvice/renovate-config"],
+  "extends": [
+    "github>citizensadvice/renovate-config",
+    "github>citizensadvice/renovate-config//presets/automerge-dev-tools"
+  ],
   "packageRules": [
     {
       "description": "Raise the dev tools group weekly",
