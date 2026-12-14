@@ -5,7 +5,7 @@ Shared [Renovate](https://docs.renovatebot.com/) defaults for Citizens Advice re
 ## Using the preset
 
 1. Ask for the Renovate GitHub app to be granted access to your repository (it is installed on the organisation, but access is granted per repository).
-2. Add a `renovate.json` to the root of your repository:
+2. Add a `.github/renovate.json` to your repository and merge it to the default branch:
 
    ```json
    {
@@ -14,9 +14,7 @@ Shared [Renovate](https://docs.renovatebot.com/) defaults for Citizens Advice re
    }
    ```
 
-3. Merge the onboarding PR Renovate opens.
-
-Repository-specific settings can be added alongside `extends` in your own `renovate.json`.
+Because the repository already has a Renovate config, Renovate skips its onboarding PR and starts raising update PRs on its next run. Repository-specific settings can be added alongside `extends` in the same file.
 
 ## What the rules do
 
@@ -40,7 +38,7 @@ Automerge is not enabled by this preset.
 - Validate locally before pushing:
 
   ```sh
-  npx --yes --package renovate -- renovate-config-validator --strict default.json renovate.json
+  npx --yes --package renovate -- renovate-config-validator --strict default.json .github/renovate.json
   ```
 
 - Update the table above in the same PR as any rule change.
