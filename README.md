@@ -5,7 +5,8 @@ Shared [Renovate](https://docs.renovatebot.com/) defaults for Citizens Advice re
 ## Using the preset
 
 1. Ask for the Renovate GitHub app to be granted access to your repository (it is installed on the organisation, but access is granted per repository).
-2. Add a `.github/renovate.json` to your repository and merge it to the default branch:
+2. Enable Dependabot alerts in the repository's security settings. Renovate reads GitHub's vulnerability alerts to raise security updates, and without them security updates won't be raised.
+3. Add a `.github/renovate.json` to your repository and merge it to the default branch:
 
    ```json
    {
@@ -23,7 +24,7 @@ These rules live in [`default.json`](default.json).
 | Rule | Effect |
 | --- | --- |
 | Timezone | Schedules are evaluated in `Europe/London`. |
-| Release cooldown | Every update waits until the release is at least 3 days old (`minimumReleaseAge`), so yanked or broken releases are less likely to reach us. |
+| Release cooldown | Every update waits until the release is at least 3 days old (`minimumReleaseAge`), so releases which are yanked for being broken are less likely to reach us, as well as letting a release stabilise and minimise the risk of supply chain poisoning attacks. |
 | Security updates | Security updates always trump the cooldown: they skip the 3 day wait, are never grouped, and are raised immediately. This is Renovate's default `vulnerabilityAlerts` behaviour, which this preset deliberately does not override. It relies on GitHub vulnerability alerts being enabled on the repository. |
 | GitHub Actions digest pinning | Actions are pinned to a commit digest (via `helpers:pinGitHubActionDigests`) rather than a mutable tag. Renovate keeps the digest and the version comment up to date. |
 | `dev tools` group | Minor, patch, pin and digest updates to GitHub Actions are bundled into a single `dev tools` PR. |
