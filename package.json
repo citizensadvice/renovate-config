@@ -1,0 +1,20 @@
+{
+  "name": "renovate-config",
+  "private": true,
+  "engines": {
+    "npm": ">=11.16.0"
+  },
+  "description": "Tooling used to validate the Renovate presets in this repository",
+  "devDependencies": {
+    "renovate": "45.36.0"
+  },
+  "allowScripts": {
+    "re2": true,
+    "core-js-pure": false,
+    "dtrace-provider": false,
+    "protobufjs": false
+  },
+  "scripts": {
+    "test": "renovate-config-validator --strict default.json .github/renovate.json"
+  }
+}

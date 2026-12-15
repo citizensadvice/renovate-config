@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>citizensadvice/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Raise the dev tools group weekly",
+      "matchJsonata": ["groupName = \"dev tools\""],
+      "schedule": ["before 12pm on monday"]
+    }
+  ]
+}
