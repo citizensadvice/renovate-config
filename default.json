@@ -4,10 +4,6 @@
   "timezone": "Europe/London",
   "extends": ["config:best-practices"],
   "minimumReleaseAge": "3 days",
-  "automergeSchedule": [
-    "after 9:30am and before 4:00pm on Monday through Thursday",
-    "after 9:30am and before 1:00pm on Friday"
-  ],
   "lockFileMaintenance": {
     "schedule": ["on monday"]
   },
