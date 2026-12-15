@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>citizensadvice/renovate-config"]
+  "extends": ["github>citizensadvice/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Raise the dev tools group weekly",
+      "matchManagers": ["github-actions", "npm"],
+      "matchDepTypes": ["action", "uses-with", "github-runner", "devDependencies"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "schedule": ["before 12pm on monday"]
+    }
+  ]
 }

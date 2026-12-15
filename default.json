@@ -2,14 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Citizens Advice organisation-wide Renovate defaults",
   "timezone": "Europe/London",
-  "extends": ["helpers:pinGitHubActionDigests"],
+  "extends": ["config:best-practices"],
   "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "schedule": ["on monday"]
+  },
   "packageRules": [
     {
-      "description": "Bundle low-risk dev tooling updates into one PR; majors keep their own PRs",
+      "description": "Bundle low-risk dev tools updates into one PR; majors and semver 0.x minors stay separate",
       "groupName": "dev tools",
-      "matchManagers": ["github-actions"],
+      "matchManagers": ["github-actions", "npm"],
+      "matchDepTypes": ["action", "uses-with", "github-runner", "devDependencies"],
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"]
+    },
+    {
+      "description": "Semver 0.x minors can be breaking, so keep them out of the group (patches and digests stay in)",
+      "matchCurrentVersion": "/^v?0\\./",
+      "matchUpdateTypes": ["minor"],
+      "groupName": null
     }
   ]
 }

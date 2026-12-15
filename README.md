@@ -17,6 +17,27 @@ Shared [Renovate](https://docs.renovatebot.com/) defaults for Citizens Advice re
 
 Because the repository already has a Renovate config, Renovate skips its onboarding PR and starts raising update PRs on its next run. Repository-specific settings can be added alongside `extends` in the same file.
 
+### Raising the `dev tools` PR weekly
+
+By default the `dev tools` PR is raised whenever updates are ready, so it can reappear often. To limit it to once a week, add a rule that repeats the group's matchers with a schedule (rules can't match a group by name). Spread the load by picking a different window from other repositories, such as Monday morning (`before 12pm on monday`) or Monday afternoon (`after 12pm on monday`). Keep the window wide: Renovate only runs every few hours, so a narrow one can be missed entirely. Set `lockFileMaintenance.schedule` the same way if you want that moved too:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>citizensadvice/renovate-config"],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions", "npm"],
+      "matchDepTypes": ["action", "uses-with", "github-runner", "devDependencies"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "schedule": ["before 12pm on monday"]
+    }
+  ]
+}
+```
+
+This repository's [`.github/renovate.json`](.github/renovate.json) does this. Security updates ignore schedules. Keep the matchers in step with the `dev tools` rule in `default.json`.
+
 ## What the rules do
 
 These rules live in [`default.json`](default.json).
@@ -24,11 +45,13 @@ These rules live in [`default.json`](default.json).
 | Rule | Effect |
 | --- | --- |
 | Timezone | Schedules are evaluated in `Europe/London`. |
-| Release cooldown | Every update waits until the release is at least 3 days old (`minimumReleaseAge`), so releases which are yanked for being broken are less likely to reach us, as well as letting a release stabilise and minimise the risk of supply chain poisoning attacks. |
+| Best practices | Extends Renovate's [`config:best-practices`](https://docs.renovatebot.com/presets-config/#configbest-practices), which builds on `config:recommended` (Dependency Dashboard, monorepo grouping, semantic commit prefixes) and adds the pinning, config migration, npm cooldown and lockfile maintenance rules below. |
+| Pinning | GitHub Actions and Docker images are pinned to a digest, and dev dependencies to an exact version, rather than a mutable tag or range. Renovate keeps the pins and version comments up to date. |
+| Lockfile maintenance | Once a week (any time on Monday, `Europe/London`, a wide window so a Renovate run isn't missed) Renovate refreshes lockfiles, so transitive dependencies keep moving even when nothing direct has changed. Every repository using the default gets the same day, so a repository can spread the load by setting its own `lockFileMaintenance.schedule` next to `extends`. |
+| Release cooldown | Every update waits until the release is at least 3 days old (`minimumReleaseAge`), so releases which are yanked for being broken are less likely to reach us, as well as letting a release stabilise and minimise the risk of supply chain poisoning attacks. For npm, the same age limit is also applied when the lockfile is refreshed. |
 | Security updates | Security updates always trump the cooldown: they skip the 3 day wait, are never grouped, and are raised immediately. This is Renovate's default `vulnerabilityAlerts` behaviour, which this preset deliberately does not override. It relies on GitHub vulnerability alerts being enabled on the repository. |
-| GitHub Actions digest pinning | Actions are pinned to a commit digest (via `helpers:pinGitHubActionDigests`) rather than a mutable tag. Renovate keeps the digest and the version comment up to date. |
-| `dev tools` group | Minor, patch, pin and digest updates to GitHub Actions are bundled into a single `dev tools` PR. |
-| Major updates | Major updates are not grouped, so each one gets its own PR. |
+| `dev tools` group | Minor, patch, pin and digest updates to GitHub Actions and npm `devDependencies` are bundled into a single `dev tools` PR. |
+| Major and 0.x updates | Major updates are not grouped, so each one gets its own PR. The same goes for minor updates to semver `0.x` versions, where a minor release can contain breaking changes. Patch and digest updates to `0.x` versions are still grouped. |
 
 Automerge is not enabled by this preset.
 
@@ -39,8 +62,11 @@ Automerge is not enabled by this preset.
 - Validate locally before pushing:
 
   ```sh
-  npx --yes --package renovate -- renovate-config-validator --strict default.json .github/renovate.json
+  npm ci --strict-allow-scripts
+  npm test
   ```
+
+- Install scripts are blocked except for the ones approved in `allowScripts` in `package.json`. If the install fails because a package gained a new one (usually on a Renovate PR), review it, then run `npm install-scripts approve <package>` or `deny <package>` and commit the result.
 
 - Update the table above in the same PR as any rule change.
 

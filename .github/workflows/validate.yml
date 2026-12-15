@@ -18,4 +18,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
-      - run: npx --yes --package renovate -- renovate-config-validator --strict default.json .github/renovate.json
+          cache: npm
+      # Install exactly what the lockfile says. Only packages approved in package.json's allowScripts
+      # (re2, which the validator needs to check regexes as Renovate does) may run install scripts, and
+      # the strict flag fails the build if any other package gains one, instead of silently skipping it.
+      - run: npm ci --strict-allow-scripts --engine-strict
+      - run: npm test
