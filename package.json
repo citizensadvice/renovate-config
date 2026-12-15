@@ -15,6 +15,6 @@
     "protobufjs": false
   },
   "scripts": {
-    "test": "renovate-config-validator --strict default.json .github/renovate.json"
+    "test": "renovate-config-validator --strict default.json presets/*.json .github/renovate.json"
   }
 }

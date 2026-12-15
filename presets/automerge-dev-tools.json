@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Automerge the dev tools group once checks pass",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "automerge": true,
+      "matchJsonata": ["groupName = \"dev tools\""]
+    }
+  ]
+}

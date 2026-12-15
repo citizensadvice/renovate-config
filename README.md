@@ -38,7 +38,7 @@ This repository's [`.github/renovate.json`](.github/renovate.json) does this. Th
 
 ## What the rules do
 
-These rules live in [`default.json`](default.json).
+These rules live in [`default.json`](default.json). Optional presets live in [`presets/`](presets).
 
 | Rule | Effect |
 | --- | --- |
@@ -47,11 +47,20 @@ These rules live in [`default.json`](default.json).
 | Pinning | GitHub Actions and Docker images are pinned to a digest, and dev dependencies to an exact version, rather than a mutable tag or range. Renovate keeps the pins and version comments up to date. |
 | Lockfile maintenance | Once a week (any time on Monday, `Europe/London`, a wide window so a Renovate run isn't missed) Renovate refreshes lockfiles, so transitive dependencies keep moving even when nothing direct has changed. Every repository using the default gets the same day, so a repository can spread the load by setting its own `lockFileMaintenance.schedule` next to `extends`. |
 | Release cooldown | Every update waits until the release is at least 3 days old (`minimumReleaseAge`), so releases which are yanked for being broken are less likely to reach us, as well as letting a release stabilise and minimise the risk of supply chain poisoning attacks. For npm, the same age limit is also applied when the lockfile is refreshed. |
+| Automerge window | Wherever automerge is enabled, merges only happen 9:30am to 4pm Monday to Thursday and 9:30am to 1pm on Friday, London time (`automergeSchedule`). It limits only when Renovate merges, not when it raises or updates PRs, and it takes effect when Renovate next runs inside the window. Bank holidays and change freezes are not excluded yet. |
 | Security updates | Security updates always trump the cooldown: they skip the 3 day wait, are never grouped, and are raised immediately. This is Renovate's default `vulnerabilityAlerts` behaviour, which this preset deliberately does not override. It relies on GitHub vulnerability alerts being enabled on the repository. |
 | `dev tools` group | Minor, patch, pin and digest updates to GitHub Actions and npm `devDependencies` are bundled into a single `dev tools` PR. |
 | Major and 0.x updates | Major updates are not grouped, so each one gets its own PR. The same goes for minor updates to semver `0.x` versions, where a minor release can contain breaking changes. Patch and digest updates to `0.x` versions are still grouped. |
 
-Automerge is not enabled by this preset.
+## Optional presets
+
+Automerge is off by default. Repositories opt in per group by adding the matching preset to `extends`:
+
+| Preset | Effect |
+| --- | --- |
+| `github>citizensadvice/renovate-config//presets/automerge-dev-tools` | Automerges the `dev tools` group once checks pass. Uses Renovate's own automerge (`platformAutomerge` is off) so that it works with a branch-protection bypass for the Renovate app. Major updates are never automerged. |
+
+Before opting in, make sure the repository has meaningful required status checks, because automerge relies on them. If the repository requires approving reviews, either leave automerge off, or add the Renovate app to the bypass list for the pull request requirement (in a ruleset, or in classic branch protection under "allow specified actors to bypass required pull requests").
 
 ## Contributing
 
