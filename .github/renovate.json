@@ -4,9 +4,7 @@
   "packageRules": [
     {
       "description": "Raise the dev tools group weekly",
-      "matchManagers": ["github-actions", "npm"],
-      "matchDepTypes": ["action", "uses-with", "github-runner", "devDependencies"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "matchJsonata": ["groupName = \"dev tools\""],
       "schedule": ["before 12pm on monday"]
     }
   ]

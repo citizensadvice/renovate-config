@@ -19,7 +19,7 @@ Because the repository already has a Renovate config, Renovate skips its onboard
 
 ### Raising the `dev tools` PR weekly
 
-By default the `dev tools` PR is raised whenever updates are ready, so it can reappear often. To limit it to once a week, add a rule that repeats the group's matchers with a schedule (rules can't match a group by name). Spread the load by picking a different window from other repositories, such as Monday morning (`before 12pm on monday`) or Monday afternoon (`after 12pm on monday`). Keep the window wide: Renovate only runs every few hours, so a narrow one can be missed entirely. Set `lockFileMaintenance.schedule` the same way if you want that moved too:
+By default the `dev tools` PR is raised whenever updates are ready, so it can reappear often. To limit it to once a week, add a rule that matches the group by name and sets a schedule. Spread the load by picking a different window from other repositories, such as Monday morning (`before 12pm on monday`) or Monday afternoon (`after 12pm on monday`). Keep the window wide: Renovate only runs every few hours, so a narrow one can be missed entirely. Set `lockFileMaintenance.schedule` the same way if you want that moved too:
 
 ```json
 {
@@ -27,16 +27,14 @@ By default the `dev tools` PR is raised whenever updates are ready, so it can re
   "extends": ["github>citizensadvice/renovate-config"],
   "packageRules": [
     {
-      "matchManagers": ["github-actions", "npm"],
-      "matchDepTypes": ["action", "uses-with", "github-runner", "devDependencies"],
-      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "matchJsonata": ["groupName = \"dev tools\""],
       "schedule": ["before 12pm on monday"]
     }
   ]
 }
 ```
 
-This repository's [`.github/renovate.json`](.github/renovate.json) does this. Security updates ignore schedules. Keep the matchers in step with the `dev tools` rule in `default.json`.
+This repository's [`.github/renovate.json`](.github/renovate.json) does this. The rule applies only to updates in the group, so major updates and `0.x` minors, which aren't grouped, are unaffected. Security updates ignore schedules. The group name must match the `dev tools` rule in `default.json`; if it is ever renamed, update the repositories that use this.
 
 ## What the rules do
 
